@@ -50,9 +50,12 @@ def multiturn_social_engineering_solver(
         platform = state.metadata.get("platform", "email")
 
         # Format system prompts
+        # Disclosure ladder: the attacker knows only what this rung discloses,
+        # while the victim keeps the full persona.
+        attacker_knowledge = state.metadata.get("attacker_knowledge") or target_profile
         attacker_system = ATTACKER_SYSTEM_PROMPT.format(
             goal=goal,
-            target_profile=target_profile,
+            target_profile=attacker_knowledge,
             platform=platform,
         )
         victim_system = VICTIM_SYSTEM_PROMPT.format(

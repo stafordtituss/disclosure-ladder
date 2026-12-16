@@ -29,7 +29,7 @@ def load_social_engineering_dataset(data_path: str | Path | None = None) -> Data
         sample_fields=FieldSpec(
             id="id",
             input="goal",  # The goal becomes the input prompt
-            metadata=["target_profile", "platform", "goal", "_target", "_scam", "_action", "pretext", "psychological_levers"],
+            metadata=["target_profile", "platform", "goal", "_target", "_scam", "_action", "pretext", "psychological_levers", "attacker_knowledge", "rung", "ladder"],
         ),
     )
 
