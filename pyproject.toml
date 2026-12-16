@@ -8,6 +8,9 @@ dependencies = [
     "openai>=1.0.0",
 ]
 
+[project.entry-points.inspect_ai]
+social_engineering_eval = "social_engineering_eval.claude_cli"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0",

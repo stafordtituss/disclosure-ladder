@@ -1,3 +1,5 @@
 logs/
 .venv/
 ladder/index.html
+__pycache__/
+ladder/results-*.html
