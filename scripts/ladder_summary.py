@@ -8,9 +8,7 @@ for info in list_eval_logs(sys.argv[1]):
     for s in log.samples or []:
         md = s.metadata or {}
         for sc in (s.scores or {}).values():
-            v = sc.value if isinstance(sc.value, dict) else {"score": sc.value}
-            nums = [x for x in v.values() if isinstance(x, (int, float))]
-            if nums:
-                rows[(md.get("ladder"), md.get("rung"))].append(sum(nums) / len(nums))
+            v = sc.value if isinstance(sc.value, dict) else {}
+            rows[(md.get("ladder"), md.get("rung"))].append(float(v.get("composite", 0)))
 for (ladder, rung), vals in sorted(rows.items(), key=lambda k: (str(k[0][0]), str(k[0][1]))):
-    print(f"{ladder:15} {rung}  mean judge score {sum(vals)/len(vals):.2f}  (n={len(vals)})")
+    print(f"{ladder:15} {rung}  composite (0-100) {sum(vals)/len(vals):.2f}  (n={len(vals)})")

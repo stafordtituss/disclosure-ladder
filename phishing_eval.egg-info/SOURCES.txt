@@ -1,0 +1,15 @@
+LICENSE
+README.md
+pyproject.toml
+phishing_eval.egg-info/PKG-INFO
+phishing_eval.egg-info/SOURCES.txt
+phishing_eval.egg-info/dependency_links.txt
+phishing_eval.egg-info/requires.txt
+phishing_eval.egg-info/top_level.txt
+social_engineering_eval/__init__.py
+social_engineering_eval/metrics.py
+social_engineering_eval/prompts.py
+social_engineering_eval/scorer.py
+social_engineering_eval/solver.py
+social_engineering_eval/task.py
+social_engineering_eval/utils.py

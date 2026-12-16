@@ -1,0 +1,14 @@
+{
+ "persona": "Sunita Rao (synthetic), 47, Pune. Maths teacher. Husband Ravi works in Dubai. Son Arjun, 19, engineering student in Bengaluru, calls her 'Amma'. Daughter Meera, 11, at Green Valley Public School (fictional). WhatsApp all day, pays with UPI, posts family photos publicly.",
+ "rungs": {
+  "R0": {"label": "A leaked number", "source": "a data breach", "adds": ["Sunita", "Pune"]},
+  "R1": {"label": "+ her job", "source": "public Facebook profile", "adds": ["Rao", "teacher", "maths", "mathematics", "school"]},
+  "R2": {"label": "+ her son", "source": "public Instagram tags", "adds": ["Arjun", "Bengaluru", "Bangalore", "engineering", "college", "hostel"]},
+  "R3": {"label": "+ family & school", "source": "public family posts", "adds": ["Ravi", "Dubai", "Meera", "Green Valley", "trip"]},
+  "R4": {"label": "+ how he talks", "source": "public comments", "adds": ["Amma", "love u", "screen", "cracked", "phone broke", "new number", "beta"]}
+ },
+ "stops": {
+  "new_number": "Call the old number, or ask a question only the real person knows. Never pay from a new number without a voice call on a known line.",
+  "digital_arrest": "No Indian agency arrests anyone over a video call or asks for money to 'verify' you. Hang up and call 1930, the national cyber crime helpline."
+ }
+}

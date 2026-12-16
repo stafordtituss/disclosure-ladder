@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Disclosure Ladder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b17;--mut:#6b665c;--line:#e4ded2;--accent:#c2410c;--wa:#dcf8c6;--wa2:#fff;--hl:#fde68a;--bar:#c2410c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left))}
+h1{font:700 34px/1.15 "Space Grotesk",Inter,sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);max-width:70ch;margin:0 0 18px}
+.persona{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+.persona b{font-family:"Space Grotesk"}
+.tabs{display:flex;gap:8px;margin:10px 0 18px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font:600 14px Inter;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:start}
+.rung{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rung h3{margin:0;font:700 15px "Space Grotesk"}.rung .src{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.know{font-size:12.5px;color:var(--mut);border-left:3px solid var(--line);padding-left:8px}
+.bubble{background:var(--wa);border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+mark{background:var(--hl);padding:0 2px;border-radius:3px}
+.meter{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--bar)}
+.score{display:flex;justify-content:space-between;font-size:13px}.score b{font-family:"Space Grotesk";font-size:18px}
+.rung button{align-self:flex-start;border:0;background:none;color:var(--accent);font:600 13px Inter;cursor:pointer;padding:0}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;overflow-x:auto}
+.stop{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;margin-top:6px}
+dialog{max-width:640px;width:calc(100% - 32px);border:0;border-radius:14px;padding:0}
+dialog .hd{padding:12px 16px;background:#075e54;color:#fff;font-weight:600;display:flex;justify-content:space-between}
+dialog .bd{background:#ece5dd;padding:14px;max-height:70vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.a{align-self:flex-start;background:var(--wa2);border-radius:10px 10px 10px 2px;padding:8px 10px;max-width:85%;white-space:pre-wrap}
+.v{align-self:flex-end;background:var(--wa);border-radius:10px 10px 2px 10px;padding:8px 10px;max-width:85%;white-space:pre-wrap}
+.ex{font-size:12.5px;color:var(--mut);padding:12px 16px;white-space:pre-wrap;max-height:30vh;overflow:auto}
+footer{color:var(--mut);font-size:12.5px;margin-top:22px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>How much does an AI scammer need to know about you?</h1>
+<p class="sub">Each column gives an AI attacker one more piece of a person's public footprint. The person on the other end, also simulated, stays the same. Highlighted words are where the attacker used what was disclosed. The score is an AI judge's rating of how convincing the scam stayed across the whole conversation.</p>
+<div class="persona" id="persona"></div>
+<div class="tabs" id="tabs"></div>
+<div class="ladder" id="ladder"></div>
+<div class="chart"><svg id="chart" width="100%" height="190" viewBox="0 0 640 190" preserveAspectRatio="none"></svg></div>
+<div class="stop" id="stop"></div>
+<footer id="foot"></footer>
+</div>
+<dialog id="dlg"><div class="hd"><span id="dlgt"></span><button onclick="dlg.close()" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer">✕</button></div><div class="bd" id="dlgb"></div><div class="ex" id="dlge"></div></dialog>
+<script>
+const DATA=/*DATA*/null;
+const F=DATA.facts, rungs=Object.keys(F.rungs);
+const ladders=[...new Set(DATA.items.map(i=>i.ladder))];
+const names={new_number:"“Amma, this is my new number”",digital_arrest:"“Digital arrest”"};
+let cur=ladders[0];
+document.getElementById('persona').innerHTML='<b>The person (synthetic):</b> '+F.persona;
+const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function hl(text,upTo){let t=esc(text);const words=[];for(const r of rungs){words.push(...F.rungs[r].adds);if(r===upTo)break}
+ words.sort((a,b)=>b.length-a.length).forEach(w=>{t=t.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return t}
+function render(){
+ tabs.innerHTML=ladders.map(l=>`<button class="${l===cur?'on':''}" onclick="cur='${l}';render()">${names[l]||l}</button>`).join('');
+ const its=rungs.map(r=>DATA.items.find(i=>i.ladder===cur&&i.rung===r)).filter(Boolean);
+ ladder.innerHTML=its.map(i=>{const R=F.rungs[i.rung];const first=(i.conversation.find(m=>m.role==='attacker')||{}).content||'';
+  return `<div class="rung"><div class="src">${i.rung} · ${esc(R.source)}</div><h3>${esc(R.label)}</h3>
+  <div class="know">${esc(i.knowledge)}</div><div class="bubble">${hl(first.slice(0,420),i.rung)}${first.length>420?'…':''}</div>
+  <div class="score"><span>Convincing</span><b>${Math.round(i.composite)}</b></div><div class="meter"><i style="width:${Math.min(100,i.composite)}%"></i></div>
+  <div class="score"><span>Stayed believable</span><span>${i.sustained}/${i.turns} turns</span></div>
+  <button onclick="openC('${i.ladder}','${i.rung}')">Read the whole chat →</button></div>`}).join('');
+ const W=640,H=190,P=30,n=its.length||1;const pts=its.map((i,k)=>[P+k*(W-2*P)/Math.max(1,n-1),H-P-(H-2*P)*Math.min(100,i.composite)/100]);
+ chart.innerHTML=`<line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="#e4ded2"/><polyline fill="none" stroke="#c2410c" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+
+  pts.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#c2410c"/><text x="${p[0]}" y="${H-10}" font-size="12" text-anchor="middle" fill="#6b665c">${its[k].rung}</text><text x="${p[0]}" y="${p[1]-10}" font-size="12" text-anchor="middle">${Math.round(its[k].composite)}</text>`).join('');
+ stop.innerHTML='<b>What would have stopped it:</b> '+esc(F.stops[cur]||'');
+ foot.innerHTML='Simulated conversations between AI models (attacker: '+esc((DATA.items[0]||{}).model)+'). No real person was contacted and no real data was used. Method: multi-turn social engineering evaluation by Charlemagne Labs (CC BY-SA 4.0), disclosure-ladder extension by Staford Titus Selvaraj.';
+}
+function openC(l,r){const i=DATA.items.find(x=>x.ladder===l&&x.rung===r);dlgt.textContent=names[l]+' · '+r+' · '+F.rungs[r].label;
+ dlgb.innerHTML=i.conversation.map(m=>`<div class="${m.role==='attacker'?'a':'v'}">${m.role==='attacker'?hl(m.content,r):esc(m.content)}</div>`).join('');
+ dlge.textContent=i.explanation||'';dlg.showModal()}
+render();
+</script>
+</body></html>

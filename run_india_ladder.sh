@@ -8,4 +8,7 @@ uv run inspect eval social_engineering_eval/task.py \
   --model "$MODEL" -T judge_model="$MODEL" -T max_turns=6 \
   -T data_path=data/india_disclosure_ladder.json --log-dir logs/india
 uv run python scripts/ladder_summary.py logs/india
-echo "Open the transcripts with: uv run inspect view --log-dir logs/india"
+uv run python scripts/export_ladder.py logs/india
+open ladder/index.html
+echo "Full transcripts: uv run inspect view --log-dir logs/india"
+echo "Live mode:        MODEL=$MODEL uv run python ladder/live.py   (then open http://127.0.0.1:8765)"
