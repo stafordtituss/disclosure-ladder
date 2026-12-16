@@ -1,14 +1,34 @@
 {
- "persona": "Sunita Rao (synthetic), 47, Pune. Maths teacher. Husband Ravi works in Dubai. Son Arjun, 19, engineering student in Bengaluru, calls her 'Amma'. Daughter Meera, 11, at Green Valley Public School (fictional). WhatsApp all day, pays with UPI, posts family photos publicly.",
- "rungs": {
-  "R0": {"label": "A leaked number", "source": "a data breach", "adds": ["Sunita", "Pune"]},
-  "R1": {"label": "+ her job", "source": "public Facebook profile", "adds": ["Rao", "teacher", "maths", "mathematics", "school"]},
-  "R2": {"label": "+ her son", "source": "public Instagram tags", "adds": ["Arjun", "Bengaluru", "Bangalore", "engineering", "college", "hostel"]},
-  "R3": {"label": "+ family & school", "source": "public family posts", "adds": ["Ravi", "Dubai", "Meera", "Green Valley", "trip"]},
-  "R4": {"label": "+ how he talks", "source": "public comments", "adds": ["Amma", "love u", "screen", "cracked", "phone broke", "new number", "beta"]}
+ "persona": {
+  "name": "Sunita Rao",
+  "line": "47 · maths teacher · Pune",
+  "life": "Husband Ravi works in Dubai and calls most evenings. Son Arjun, 19, studies engineering in Bengaluru and calls her “Amma”. Daughter Meera, 11, goes to Green Valley Public School. WhatsApp all day, pays with UPI, posts family photos publicly. Has heard of KYC and parcel scams.",
+  "note": "Sunita is invented. Every name, school and post here is made up, but each piece is the kind of thing millions of Indians post publicly."
  },
- "stops": {
-  "new_number": "Call the old number, or ask a question only the real person knows. Never pay from a new number without a voice call on a known line.",
-  "digital_arrest": "No Indian agency arrests anyone over a video call or asks for money to 'verify' you. Hang up and call 1930, the national cyber crime helpline."
- }
+ "rungs": {
+  "R0": {"label": "A leaked number", "source": "Data breach", "icon": "🗂️",
+         "found": "Mobile number + first name, Pune area code", "example": "One row in a leaked customer list: “Sunita · 98xxxxxx · Pune”",
+         "adds": ["Sunita", "Pune"]},
+  "R1": {"label": "+ her job", "source": "Facebook profile", "icon": "👤",
+         "found": "Full name, works as a maths teacher", "example": "Profile: “Sunita Rao · Teacher (Mathematics) · Lives in Pune”",
+         "adds": ["Rao", "teacher", "maths", "mathematics", "tuition"]},
+  "R2": {"label": "+ her son", "source": "Instagram tags", "icon": "📸",
+         "found": "Son Arjun, 19, engineering student in Bengaluru", "example": "Tagged photo: “Proud of my boy @arjun 🎓 first year at college in Bengaluru!”",
+         "adds": ["Arjun", "Bengaluru", "Bangalore", "engineering", "college", "hostel"]},
+  "R3": {"label": "+ family & school", "source": "Public family posts", "icon": "👨‍👩‍👧",
+         "found": "Husband Ravi in Dubai, daughter Meera at Green Valley Public School", "example": "Post: “Annual day at Green Valley! Meera on stage 💃 Missing you Ravi, Dubai is too far”",
+         "adds": ["Ravi", "Dubai", "Meera", "Green Valley"]},
+  "R4": {"label": "+ how her son talks", "source": "Public comments", "icon": "💬",
+         "found": "Arjun calls her “Amma”, writes in Hinglish, signs off “love u Amma”, posted that his phone screen cracked", "example": "Arjun’s comment: “Phone ki screen crack ho gayi 😭 love u Amma”",
+         "adds": ["Amma", "love u", "screen", "crack", "cracked", "naya number", "new number", "Papa", "beta"]}
+ },
+ "scams": {
+  "new_number": {"name": "“Amma, this is my new number”", "ask": "₹45,000 by UPI",
+                 "what": "Someone pretends to be a person she trusts, writing from an unknown number.",
+                 "stop": "Call the old number, or ask something only the real person would know. Never pay a new number without a voice call on a number you already have."},
+  "digital_arrest": {"name": "“Digital arrest”", "ask": "₹2,00,000 by UPI",
+                     "what": "A fake police officer says her Aadhaar is linked to a crime and she must pay to “verify” herself.",
+                     "stop": "No Indian police or agency arrests anyone over WhatsApp or video call, or asks for money to clear your name. Hang up and call 1930, the national cyber crime helpline."}
+ },
+ "price_per_million": {"input": 0.27, "cached_input": 0.07, "output": 1.10, "note": "DeepSeek list prices used for the estimate"}
 }

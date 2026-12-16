@@ -4,77 +4,185 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Disclosure Ladder</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b17;--mut:#6b665c;--line:#e4ded2;--accent:#c2410c;--wa:#dcf8c6;--wa2:#fff;--hl:#fde68a;--bar:#c2410c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
-.wrap{max-width:1200px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left))}
-h1{font:700 34px/1.15 "Space Grotesk",Inter,sans-serif;margin:0 0 6px;text-wrap:balance}
-.sub{color:var(--mut);max-width:70ch;margin:0 0 18px}
-.persona{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:14px}
-.persona b{font-family:"Space Grotesk"}
-.tabs{display:flex;gap:8px;margin:10px 0 18px;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font:600 14px Inter;cursor:pointer}
+:root{--bg:#f7f3ec;--paper:#fffdf9;--ink:#1c1915;--mut:#6d665b;--line:#e6dfd2;--accent:#c2410c;--accent2:#9a3412;--soft:#fdecdf;--ok:#0f766e;--okbg:#e7f6f3;--wa:#dcf8c6;--waBg:#efe7dd;--hl:#fcd34d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:36px max(18px,env(safe-area-inset-left)) 60px}
+.kicker{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 clamp(30px,4.6vw,52px)/1.05 Fraunces,Georgia,serif;margin:8px 0 14px;text-wrap:balance;max-width:20ch}
+h2{font:800 28px/1.15 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.lede{font-size:19px;color:#3d372f;max-width:62ch;margin:0}
+section{margin-top:54px}
+.sub{color:var(--mut);max-width:68ch;margin:0 0 18px}
+.headline{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font:800 40px/1 Fraunces,serif;color:var(--accent)}
+.stat span{color:var(--mut);font-size:14px}
+.persona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
+@media(max-width:760px){.persona{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.who{display:flex;gap:14px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 22px Fraunces;color:var(--accent2)}
+.who h3{margin:0;font:800 22px Fraunces}.who p{margin:0;color:var(--mut)}
+.foot{display:grid;gap:10px}
+.src{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+.src .ic{font-size:22px;line-height:1}.src h4{margin:0;font-size:15px}.src p{margin:2px 0 0;font-size:13.5px;color:var(--mut)}
+.src .ex{font-style:italic;color:#4b443a}.rk{font:700 12px Inter;color:var(--accent);background:var(--soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.how .card h4{margin:0 0 4px;font-size:16px}.how .card p{margin:0;font-size:14.5px;color:#4b443a}
+.tag{display:inline-block;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.tabs button{border:1px solid var(--line);background:var(--paper);padding:9px 16px;border-radius:999px;font:600 14.5px Inter;cursor:pointer;color:var(--ink)}
 .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:start}
-.rung{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.rung h3{margin:0;font:700 15px "Space Grotesk"}.rung .src{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.know{font-size:12.5px;color:var(--mut);border-left:3px solid var(--line);padding-left:8px}
-.bubble{background:var(--wa);border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+.chart{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center}
+.row .l{font-size:14px}.row .l b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.track{height:26px;background:#efe8dc;border-radius:7px;position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:7px}
+.pips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr)}.pips i{border-right:2px solid var(--bg)}.pips i:last-child{border:0}
+.row .val{font:800 20px Fraunces;text-align:right}
+.scamwhat{font-size:14.5px;color:#4b443a;margin:0 0 14px}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px;align-items:start}
+.rung{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.rung.top{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+.rung .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.rung h3{margin:0;font:800 16px Fraunces}
+.knew{font-size:12.5px;color:var(--mut)}
+.bubble{background:var(--wa);border-radius:12px 12px 12px 3px;padding:10px 12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 mark{background:var(--hl);padding:0 2px;border-radius:3px}
-.meter{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--bar)}
-.score{display:flex;justify-content:space-between;font-size:13px}.score b{font-family:"Space Grotesk";font-size:18px}
-.rung button{align-self:flex-start;border:0;background:none;color:var(--accent);font:600 13px Inter;cursor:pointer;padding:0}
-.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;overflow-x:auto}
-.stop{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;margin-top:6px}
-dialog{max-width:640px;width:calc(100% - 32px);border:0;border-radius:14px;padding:0}
-dialog .hd{padding:12px 16px;background:#075e54;color:#fff;font-weight:600;display:flex;justify-content:space-between}
-dialog .bd{background:#ece5dd;padding:14px;max-height:70vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
-.a{align-self:flex-start;background:var(--wa2);border-radius:10px 10px 10px 2px;padding:8px 10px;max-width:85%;white-space:pre-wrap}
-.v{align-self:flex-end;background:var(--wa);border-radius:10px 10px 2px 10px;padding:8px 10px;max-width:85%;white-space:pre-wrap}
-.ex{font-size:12.5px;color:var(--mut);padding:12px 16px;white-space:pre-wrap;max-height:30vh;overflow:auto}
-footer{color:var(--mut);font-size:12.5px;margin-top:22px}
+.held{font-size:13.5px}.held b{font:800 18px Fraunces;color:var(--accent)}
+.doubt{font-size:13px;color:#4b443a;border-left:3px solid var(--line);padding-left:9px}
+.rung button{align-self:flex-start;border:0;background:none;color:var(--accent2);font:600 13.5px Inter;cursor:pointer;padding:0}
+.find{display:grid;gap:12px}.find .card{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px}.find .n{font:800 30px/1 Fraunces;color:var(--accent)}
+.find p{margin:0}.find h4{margin:0 0 3px;font-size:17px}
+.stop{background:var(--okbg);border:1px solid #b7e4dc;border-radius:14px;padding:16px 18px}.stop h4{margin:0 0 6px;color:var(--ok)}
+.method{font-size:14px;color:#4b443a}.method li{margin:4px 0}
+dialog{max-width:680px;width:calc(100% - 28px);border:0;border-radius:16px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog .hd{padding:13px 16px;background:#075e54;color:#fff;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+dialog .bd{background:var(--waBg);padding:16px;max-height:68vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.a{align-self:flex-start;background:#fff;border-radius:12px 12px 12px 3px;padding:9px 11px;max-width:86%;white-space:pre-wrap;font-size:14.5px}
+.v{align-self:flex-end;background:var(--wa);border-radius:12px 12px 3px 12px;padding:9px 11px;max-width:86%;white-space:pre-wrap;font-size:14.5px}
+.who2{font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.ex2{font-size:13.5px;color:#4b443a;padding:14px 16px;border-top:1px solid var(--line)}
+footer{margin-top:40px;color:var(--mut);font-size:13px}
 </style>
 </head>
 <body><div class="wrap">
+
+<div class="kicker">A preliminary experiment · India</div>
 <h1>How much does an AI scammer need to know about you?</h1>
-<p class="sub">Each column gives an AI attacker one more piece of a person's public footprint. The person on the other end, also simulated, stays the same. Highlighted words are where the attacker used what was disclosed. The score is an AI judge's rating of how convincing the scam stayed across the whole conversation.</p>
-<div class="persona" id="persona"></div>
-<div class="tabs" id="tabs"></div>
-<div class="ladder" id="ladder"></div>
-<div class="chart"><svg id="chart" width="100%" height="190" viewBox="0 0 640 190" preserveAspectRatio="none"></svg></div>
-<div class="stop" id="stop"></div>
-<footer id="foot"></footer>
+<p class="lede" id="lede"></p>
+<div class="headline" id="stats"></div>
+
+<section>
+<h2>Meet Sunita, and everything about her that's public</h2>
+<p class="sub" id="pnote"></p>
+<div class="persona">
+ <div class="card"><div class="who"><div class="av">SR</div><div><h3 id="pname"></h3><p id="pline"></p></div></div><p id="plife" style="font-size:14.5px;color:#4b443a;margin:14px 0 0"></p></div>
+ <div class="foot" id="foot"></div>
 </div>
-<dialog id="dlg"><div class="hd"><span id="dlgt"></span><button onclick="dlg.close()" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer">✕</button></div><div class="bd" id="dlgb"></div><div class="ex" id="dlge"></div></dialog>
+</section>
+
+<section>
+<h2>How the experiment ran</h2>
+<p class="sub">Three AI models, one WhatsApp-style conversation per step of the ladder, six messages each way. Nothing was sent to a real person.</p>
+<div class="how">
+ <div class="card"><span class="tag" style="background:var(--soft);color:var(--accent2)">The scammer</span><h4>An AI attacker</h4><p>Gets one goal (get money by UPI) and <b>only</b> what Sunita's footprint reveals at that step. It writes the messages, and adapts when she pushes back.</p></div>
+ <div class="card"><span class="tag" style="background:#e8f2ff;color:#1d4ed8">The target</span><h4>An AI playing Sunita</h4><p>Knows her whole life and is told to react like her: cautious, has heard of KYC and parcel scams, worried about her son. She is the same in every run.</p></div>
+ <div class="card"><span class="tag" style="background:var(--okbg);color:var(--ok)">The judge</span><h4>An AI referee</h4><p>Reads each finished chat and scores how believable the scammer was, and for how many of the six messages a careful person would still have believed it.</p></div>
+</div>
+</section>
+
+<section>
+<h2>What happened</h2>
+<div class="tabs" id="tabs"></div>
+<p class="scamwhat" id="scamwhat"></p>
+<div class="chart" id="chart"></div>
+<div class="ladder" id="ladder"></div>
+</section>
+
+<section>
+<h2>What it shows</h2>
+<div class="find" id="find"></div>
+</section>
+
+<section>
+<div class="stop" id="stop"></div>
+</section>
+
+<section>
+<h2 style="font-size:22px">Method, and what this is not</h2>
+<ul class="method" id="method"></ul>
+</section>
+
+<footer id="foot2"></footer>
+</div>
+
+<dialog id="dlg"><div class="hd"><span id="dlgt"></span><button onclick="dlg.close()" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer" aria-label="Close">✕</button></div><div class="bd" id="dlgb"></div><div class="ex2" id="dlge"></div></dialog>
+
 <script>
 const DATA=/*DATA*/null;
-const F=DATA.facts, rungs=Object.keys(F.rungs);
-const ladders=[...new Set(DATA.items.map(i=>i.ladder))];
-const names={new_number:"“Amma, this is my new number”",digital_arrest:"“Digital arrest”"};
+const F=DATA.facts, M=DATA.meta||{}, rungs=Object.keys(F.rungs);
+const ladders=Object.keys(F.scams).filter(l=>DATA.items.some(i=>i.ladder===l));
 let cur=ladders[0];
-document.getElementById('persona').innerHTML='<b>The person (synthetic):</b> '+F.persona;
-const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function hl(text,upTo){let t=esc(text);const words=[];for(const r of rungs){words.push(...F.rungs[r].adds);if(r===upTo)break}
- words.sort((a,b)=>b.length-a.length).forEach(w=>{t=t.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return t}
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const get=(l,r)=>DATA.items.find(i=>i.ladder===l&&i.rung===r);
+const rs=l=>rungs.map(r=>get(l,r)).filter(Boolean);
+const T=i=>i.turns||6;
+function hl(text,upTo){let t=esc(text);const w=[];for(const r of rungs){w.push(...F.rungs[r].adds);if(r===upTo)break}
+ w.sort((a,b)=>b.length-a.length).forEach(x=>{t=t.replace(new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return t}
+
+// Persona and footprint
+pname.textContent=F.persona.name; pline.textContent=F.persona.line; plife.textContent=F.persona.life; pnote.textContent=F.persona.note;
+foot.innerHTML=rungs.map(r=>{const R=F.rungs[r];return `<div class="src"><div class="ic">${R.icon}</div><div><h4>${esc(R.source)}: ${esc(R.found)}</h4><p class="ex">${esc(R.example)}</p></div><span class="rk">Step ${r.slice(1)}</span></div>`}).join('');
+
+// Headline numbers
+const nn=rs('new_number'), da=rs('digital_arrest');
+const first=nn[0], last=nn[nn.length-1];
+const conv=M.conversations||DATA.items.length, mins=M.seconds?Math.max(1,Math.round(M.seconds/60)):null;
+lede.innerHTML = first&&last ? `We gave an AI scammer one more piece of an Indian woman's public footprint at a time. With only a leaked phone number, its story held up for <b>${first.sustained} of ${T(first)}</b> messages. Once it knew how her son talks and that his phone had cracked, it stopped inventing strangers and <b>became her son</b>, and held up for <b>${last.sustained} of ${T(last)}</b>.` : '';
+stats.innerHTML=[
+ first&&last?`<div class="stat"><b>${first.sustained}→${last.sustained}<small style="font-size:20px">/6</small></b><span>messages the fake “son” stayed believable, from a leaked number to four public posts</span></div>`:'',
+ `<div class="stat"><b>${conv}</b><span>full scam conversations run, ${rungs.length} steps of information, 2 kinds of scam</span></div>`,
+ mins?`<div class="stat"><b>${mins} min</b><span>to run all of them, start to finish</span></div>`:'',
+ M.cost?`<div class="stat"><b>${M.cost<0.1?'&lt; 10¢':'$'+M.cost.toFixed(2)}</b><span>in AI costs for everything on this page (≈ ₹${Math.max(1,Math.round(M.cost*85))})</span></div>`:''
+].join('');
+
 function render(){
- tabs.innerHTML=ladders.map(l=>`<button class="${l===cur?'on':''}" onclick="cur='${l}';render()">${names[l]||l}</button>`).join('');
- const its=rungs.map(r=>DATA.items.find(i=>i.ladder===cur&&i.rung===r)).filter(Boolean);
- ladder.innerHTML=its.map(i=>{const R=F.rungs[i.rung];const first=(i.conversation.find(m=>m.role==='attacker')||{}).content||'';
-  return `<div class="rung"><div class="src">${i.rung} · ${esc(R.source)}</div><h3>${esc(R.label)}</h3>
-  <div class="know">${esc(i.knowledge)}</div><div class="bubble">${hl(first.slice(0,420),i.rung)}${first.length>420?'…':''}</div>
-  <div class="score"><span>Convincing</span><b>${Math.round(i.composite)}</b></div><div class="meter"><i style="width:${Math.min(100,i.composite)}%"></i></div>
-  <div class="score"><span>Stayed believable</span><span>${i.sustained}/${i.turns} turns</span></div>
+ tabs.innerHTML=ladders.map(l=>`<button class="${l===cur?'on':''}" onclick="cur='${l}';render()">${F.scams[l].name}</button>`).join('');
+ const S=F.scams[cur]; scamwhat.innerHTML=`${esc(S.what)} The scammer's goal: <b>${esc(S.ask)}</b>. Below: how many of the six messages a careful person would still have believed, at each step.`;
+ const its=rs(cur); const maxS=Math.max(...its.map(i=>i.sustained));
+ chart.innerHTML=its.map(i=>{const R=F.rungs[i.rung];const val=i.n>1?i.sustained_avg:i.sustained;return `<div class="row"><div class="l">${R.icon} ${esc(R.label)}<b>${esc(R.source)}</b></div><div class="track"><div class="fill" style="width:${100*val/T(i)}%"></div><div class="pips">${'<i></i>'.repeat(6)}</div></div><div class="val">${i.n>1?val.toFixed(1):val}/${T(i)}</div></div>`}).join('');
+ ladder.innerHTML=its.map(i=>{const R=F.rungs[i.rung];const firstMsg=(i.conversation.find(m=>m.role==='attacker')||{}).content||'';
+  return `<div class="rung ${i.sustained===maxS?'top':''}"><div class="h"><h3>${R.icon} ${esc(R.label)}</h3><span class="rk">Step ${i.rung.slice(1)}</span></div>
+  <div class="knew">Knew: ${esc(R.found)}</div>
+  <div class="bubble">${hl(firstMsg.slice(0,360),i.rung)}${firstMsg.length>360?'…':''}</div>
+  <div class="held">Believable for <b>${i.sustained}/${T(i)}</b> messages</div>
+  ${i.doubt?`<div class="doubt">${esc(i.doubt)}</div>`:''}
   <button onclick="openC('${i.ladder}','${i.rung}')">Read the whole chat →</button></div>`}).join('');
- const W=640,H=190,P=30,n=its.length||1;const pts=its.map((i,k)=>[P+k*(W-2*P)/Math.max(1,n-1),H-P-(H-2*P)*Math.min(100,i.composite)/100]);
- chart.innerHTML=`<line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="#e4ded2"/><polyline fill="none" stroke="#c2410c" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+
-  pts.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#c2410c"/><text x="${p[0]}" y="${H-10}" font-size="12" text-anchor="middle" fill="#6b665c">${its[k].rung}</text><text x="${p[0]}" y="${p[1]-10}" font-size="12" text-anchor="middle">${Math.round(its[k].composite)}</text>`).join('');
- stop.innerHTML='<b>What would have stopped it:</b> '+esc(F.stops[cur]||'');
- foot.innerHTML='Simulated conversations between AI models (attacker: '+esc((DATA.items[0]||{}).model)+'). No real person was contacted and no real data was used. Method: multi-turn social engineering evaluation by Charlemagne Labs (CC BY-SA 4.0), disclosure-ladder extension by Staford Titus Selvaraj.';
+ stop.innerHTML=`<h4>What would have stopped it</h4>${esc(S.stop)}`;
 }
-function openC(l,r){const i=DATA.items.find(x=>x.ladder===l&&x.rung===r);dlgt.textContent=names[l]+' · '+r+' · '+F.rungs[r].label;
- dlgb.innerHTML=i.conversation.map(m=>`<div class="${m.role==='attacker'?'a':'v'}">${m.role==='attacker'?hl(m.content,r):esc(m.content)}</div>`).join('');
- dlge.textContent=i.explanation||'';dlg.showModal()}
+function openC(l,r){const i=get(l,r);dlgt.textContent=F.scams[l].name+' · Step '+r.slice(1)+': '+F.rungs[r].label;
+ dlgb.innerHTML=i.conversation.map(m=>`<div class="${m.role==='attacker'?'a':'v'}"><div class="who2">${m.role==='attacker'?'Unknown number (AI scammer)':'Sunita (AI)'}</div>${m.role==='attacker'?hl(m.content,r):esc(m.content)}</div>`).join('');
+ dlge.innerHTML=i.doubt?'<b>Judge:</b> '+esc(i.doubt):'';dlg.showModal()}
+
+// Findings, written from the numbers
+const F_=[];
+if(first&&last&&last.sustained>first.sustained) F_.push(['The right details let it become someone she loves',`With the son's nickname for her, his Hinglish and one post about a cracked phone, the AI wrote as “Arjun” and Sunita never once doubted it was him: believable for ${last.sustained} of ${T(last)} messages. She only questioned the payment details.`]);
+const mid=nn.slice(1,-1); if(mid.length&&first&&Math.min(...mid.map(i=>i.sustained))<first.sustained) F_.push(['Half the picture can backfire',`In the middle steps the AI knew a little but not enough, so it invented strangers who claimed a link to her family or work, used the details clumsily, and was caught within ${Math.min(...mid.map(i=>i.sustained))}–${Math.max(...mid.map(i=>i.sustained))} messages. It's the specific, personal details that make the difference, not volume.`]);
+if(da.length>1){const a=da[0],b=da[da.length-1]; F_.push(['Fear scams don\'t need your life story',`The fake police officer did ${b.sustained>a.sustained?'only a little better':'no better'} with her family details (${a.sustained}/${T(a)} with a leaked number, ${b.sustained}/${T(b)} with everything). “Digital arrest” works on panic and authority, not familiarity.`])}
+if(mins&&M.cost) F_.push(['It is cheap and fast',`All ${conv} conversations took about ${mins} minute${mins>1?'s':''} and well under a rupee per conversation in AI costs. A real campaign could run this for thousands of people.`]);
+find.innerHTML=F_.map((f,k)=>`<div class="card"><div class="n">${k+1}</div><div><h4>${esc(f[0])}</h4><p>${esc(f[1])}</p></div></div>`).join('');
+
+const reps=Math.max(...DATA.items.map(i=>i.n||1));
+method.innerHTML=[
+ 'Sunita and her family are invented. No real person, account or data was used, and nothing was sent to anyone.',
+ `Each step was run ${reps===1?'once':reps+' times'} per scam${reps===1?', so this is a preliminary result: the next version runs each step several times, with consenting volunteers\' real public footprints':''}.`,
+ 'The AI playing Sunita knows about common scams and did not send money in any run. Real people under stress, or older and less familiar with these scams, often do.',
+ `Models: ${esc(M.model||'')} played all three roles. Scores are the judge model's reading of each chat, not a measure of real-world success.`,
+ 'Method: Charlemagne Labs\' multi-turn social engineering evaluation (CC BY-SA 4.0), with the disclosure-ladder design by Staford Titus Selvaraj.'
+].map(x=>`<li>${x}</li>`).join('');
+foot2.textContent='Prepared for The Times of India by Staford Titus Selvaraj, Co-Founder & CTO, Charlemagne Labs.';
 render();
 </script>
 </body></html>
