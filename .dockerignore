@@ -1,0 +1,13 @@
+.venv
+.git
+.gitignore
+logs
+**/__pycache__
+*.egg-info
+**/*.egg-info
+node_modules
+data
+ladder/results-*.html
+ladder/index.html
+ladder/template.html
+*.md

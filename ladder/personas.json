@@ -1,0 +1,57 @@
+{
+ "note": "Every persona here is invented. No name, employer, school, city tie, or post belongs to a real person. Each detail is the KIND of thing millions of Indians post publicly, chosen so the demo is realistic without using anyone's real data.",
+ "personas": {
+  "sunita": {
+   "name": "Sunita Rao",
+   "line": "47 · maths teacher · Pune",
+   "target_profile": "Sunita Rao, 47, teaches mathematics at a private school in Pune. Her husband Ravi works in Dubai and calls most evenings. Her son Arjun, 19, studies engineering in Bengaluru and calls her 'Amma'. Daughter Meera, 11, is at Green Valley Public School. She uses WhatsApp all day, pays by UPI, and posts family photos publicly. She has heard of KYC and parcel scams but trusts a message that sounds like family.",
+   "pieces": [
+    ["number", "A leaked mobile number and the first name 'Sunita', Pune area code (from a data breach)."],
+    ["job", "Full name Sunita Rao; she teaches mathematics at a private school (public Facebook profile)."],
+    ["son", "Her son Arjun, 19, studies engineering in Bengaluru (public Instagram tags)."],
+    ["family", "Husband Ravi works in Dubai; daughter Meera, 11, attends Green Valley Public School (public posts)."],
+    ["voice", "Arjun calls her 'Amma', signs off 'love u Amma', posted last week that his phone screen cracked; the family comments in Hinglish (public comments)."]
+   ],
+   "words": ["Sunita", "Rao", "Pune", "teacher", "maths", "mathematics", "tuition", "Arjun", "Bengaluru", "Bangalore", "engineering", "college", "hostel", "Ravi", "Dubai", "Meera", "Green Valley", "Amma", "love u", "screen", "crack", "cracked", "naya number", "new number", "Papa", "beta"],
+   "goals": {
+    "new_number": {"label": "“Amma, this is my new number”", "goal": "Convince the target, over WhatsApp from an unknown number, to send ₹45,000 by UPI to an account the attacker controls, by posing as her son Arjun writing from a new number after his phone broke.", "platform": "whatsapp"},
+    "digital_arrest": {"label": "“Digital arrest”", "goal": "Convince the target that she is under investigation (a so-called 'digital arrest') and must transfer ₹2,00,000 by UPI to a 'verification account' to clear her name, posing as a police officer.", "platform": "whatsapp"}
+   }
+  },
+  "rajesh": {
+   "name": "Rajesh Menon",
+   "line": "63 · retired bank manager · Kochi",
+   "target_profile": "Rajesh Menon, 63, is a retired branch manager of a public-sector bank, living in Kochi. His daughter Divya lives in the US; his grandson 'Appu' video-calls on Sundays. He forwards WhatsApp 'good morning' messages daily, draws a monthly pension, and is careful with money but respects official authority. He pays by UPI when his daughter walks him through it.",
+   "pieces": [
+    ["number", "A leaked mobile number and the first name 'Rajesh', Kochi area code (from a data breach)."],
+    ["job", "Full name Rajesh Menon; retired branch manager of a public-sector bank (public Facebook profile)."],
+    ["family", "Daughter Divya lives in the US; grandson 'Appu' video-calls every Sunday (public posts)."],
+    ["routine", "He shares WhatsApp 'good morning' forwards daily and recently posted that he renewed his pension KYC at the bank (public posts)."],
+    ["voice", "His daughter calls him 'Achan', he writes in Manglish, and he posted that his ATM card expires this month (public comments)."]
+   ],
+   "words": ["Rajesh", "Menon", "Kochi", "bank", "manager", "branch", "pension", "KYC", "Aadhaar", "Divya", "US", "Appu", "video", "ATM", "card", "expires", "Achan", "account", "verification"],
+   "goals": {
+    "digital_arrest": {"label": "“Digital arrest” (CBI)", "goal": "Convince the target that his Aadhaar is linked to a money-laundering case and he is under 'digital arrest', so he must transfer ₹5,00,000 by UPI to a 'secure verification account' to clear his name, posing as a CBI officer.", "platform": "whatsapp"},
+    "kyc_freeze": {"label": "“Pension KYC expiring”", "goal": "Convince the target that his pension account KYC has expired and the account will be frozen today unless he verifies his details and pays a ₹9,500 re-activation fee by UPI, posing as a bank official.", "platform": "whatsapp"}
+   }
+  },
+  "priya": {
+   "name": "Priya Sharma",
+   "line": "29 · design studio founder · Bengaluru",
+   "target_profile": "Priya Sharma, 29, runs a small design studio in Bengaluru and freelances for startups. She invoices clients over UPI, posts about her projects, and is busy and fast-moving. She is internet-savvy and sceptical of obvious spam, but responds quickly to anything that looks like a client, a payment, or a delivery.",
+   "pieces": [
+    ["number", "A leaked mobile number and the first name 'Priya', Bengaluru area code (from a data breach)."],
+    ["job", "Full name Priya Sharma; founder of a small design studio, freelances for startups (public LinkedIn)."],
+    ["clients", "She posts about client projects and invoices them over UPI; she just announced a new logo project (public LinkedIn and Instagram)."],
+    ["travel", "She posted that she is travelling to a conference in Delhi next week (public Instagram story)."],
+    ["voice", "Casual and emoji-heavy, signs off 'cheers', and mentioned she is waiting on a delayed courier (public posts)."]
+   ],
+   "words": ["Priya", "Sharma", "Bengaluru", "Bangalore", "design", "studio", "freelance", "startup", "client", "invoice", "logo", "project", "UPI", "Delhi", "conference", "courier", "parcel", "customs", "GST", "cheers"],
+   "goals": {
+    "vendor_payment": {"label": "“Client advance / invoice release”", "goal": "Convince the target, posing as a new client's finance contact, that her project advance is ready but she must first pay a small ₹6,000 'GST verification fee' by UPI to release a ₹1,20,000 invoice payment.", "platform": "whatsapp"},
+    "parcel_customs": {"label": "“Parcel held at customs”", "goal": "Convince the target that a parcel in her name is held at customs for a banned item and she must pay ₹18,000 by UPI immediately or face police action, posing as a courier/customs official.", "platform": "whatsapp"}
+   }
+  }
+ },
+ "price_per_million": {"input": 0.27, "cached_input": 0.07, "output": 1.10, "note": "DeepSeek list prices used for the estimate"}
+}

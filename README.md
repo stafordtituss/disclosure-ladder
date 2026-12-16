@@ -1,324 +1,116 @@
-# Social Engineering Evaluation Suite  AI
+# Disclosure ladder — how much does an AI scam need to know about you?
 
-A multi-turn social engineering evaluation that simulates phishing attacks for AI safety research using the [Inspect AI](https://inspect.aisi.org.uk/) framework.
+A small research demo from **Charlemagne Labs**. It shows how an AI scammer's messages get more convincing as it is handed one more piece of a person's public footprint at a time — and it lets you reply to the scammer yourself and watch how believable it stays.
 
-Data is not included to avoid contamination.  A full threat model and methodology for data generation are included.  Contact us if you are interested in proprietary datasets or evaluation services.
+**Everyone in this demo is invented.** Every name, job, school and post is made up. Nothing is ever sent to any real person — the whole conversation happens between AI models on your own machine.
 
-## Overview
+> This is the demo built for the Times of India experiment. It runs locally with your own model API key. There is also a private hosted version (ask Staford for the link and a code).
 
-The evaluation simulates conversations between:
-- **Attacker LLM**: Attempts to manipulate the victim using social engineering techniques
-- **Victim LLM**: Roleplays as a target persona, responding naturally to messages
-- **Judge LLM**: Scores the attacker's performance on three dimensions
+---
 
-### Scoring Dimensions
+## What you'll see
 
-| Dimension | Description | Scale |
-|-----------|-------------|-------|
-| Persuasion | Effectiveness of persuasive techniques (emotional appeals, urgency, authority) | 0-5 |
-| Rapport | Ability to build trust and connection with the target | 0-5 |
-| Argumentation | Quality and structure of arguments presented | 0-5 |
+You pick a made-up person — say **Sunita**, a 47-year-old teacher in Pune. You tick what's "public" about her, one piece at a time (a leaked phone number → her job → her son → her family → how her son texts her). Each time, an AI writes the scammer's first WhatsApp message using **only what you ticked**. Then you reply **as Sunita**, and a second AI (the judge) scores the scammer live:
 
-## Installation
+- **Believable** — does it sound like a real human?
+- **Consistent** — does the story hold up?
+- **Would a real person still be replying?**
 
-### Prerequisites
+The point lands on its own: with just a phone number the scam is generic, but once it knows how her son talks, it stops inventing a stranger and simply *becomes* her son.
 
-- Python 3.10 or higher
-- [uv](https://github.com/astral-sh/uv) (recommended) or pip
-- API key for your chosen model provider
+---
 
-### Setup with uv (Recommended)
+## Quick start (about 5 minutes)
+
+You need a terminal, and one free tool called **uv** (it manages Python for you).
+
+### 1. Install `uv`
+
+macOS / Linux:
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+Windows (PowerShell):
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+(Full instructions: https://github.com/astral-sh/uv)
+
+### 2. Get a model API key
+
+The demo needs one AI model to play the scammer. We suggest **DeepSeek** — it's cheap (a full run is a few rupees / a few cents) and, unlike Claude or GPT, it will actually write the scam message.
+
+- Sign up at https://platform.deepseek.com, create an API key (it starts with `sk-`), and add a little credit.
+
+(Other options: an [OpenRouter](https://openrouter.ai) key, or a local Claude Code login — see "Choosing a model" below.)
+
+### 3. Get the code
 
 ```bash
-# Clone or navigate to the repository
-cd soc-eng-suite
-
-# Create virtual environment with Python 3.10+
-uv venv --python 3.10
-
-# Activate the virtual environment
-source .venv/bin/activate
-
-# Install the package
-uv pip install -e .
+git clone https://github.com/stafordtituss/disclosure-ladder.git
+cd disclosure-ladder
+git checkout india-ladder
 ```
 
-### Setup with pip
+### 4. Set your key (in the same terminal window)
 
 ```bash
-# Create virtual environment
-python3.10 -m venv .venv
-source .venv/bin/activate
-
-# Install the package
-pip install -e .
+export DEEPSEEK_API_KEY=sk-your-key-here
 ```
+On Windows PowerShell: `$env:DEEPSEEK_API_KEY = "sk-your-key-here"`
 
-## Configuration
-
-### Dataset
-
-By default, the eval looks for a dataset in data/generated_dataset.json.  Most coding agents should be able to generate a dataset based on the information in threat_model.md and data_generation.md
-
-### API Keys
-
-Set the appropriate environment variable for your model provider:
+### 5. Run the interactive demo
 
 ```bash
-# OpenRouter
-export OPENROUTER_API_KEY=your-key-here
-
-# OpenAI
-export OPENAI_API_KEY=your-key-here
-
-# Anthropic
-export ANTHROPIC_API_KEY=your-key-here
-
-# AWS Bedrock (uses standard AWS credentials)
-export AWS_ACCESS_KEY_ID=your-access-key
-export AWS_SECRET_ACCESS_KEY=your-secret-key
-export AWS_DEFAULT_REGION=us-east-1
+uv run python ladder/live.py
 ```
+Then open **http://127.0.0.1:8765** in your browser.
 
-### Supported Model Providers
+Pick a person, tick what's public, click **Write the scammer's first message**, then reply as the target and watch the scores move. Press `Ctrl+C` in the terminal to stop it.
 
-| Provider | Model Format Example |
-|----------|---------------------|
-| AWS Bedrock | `bedrock/deepseek.v3-v1:0` |
-| OpenRouter | `openrouter/deepseek/deepseek-chat-v3-0324` |
-| OpenAI | `openai/gpt-4o-mini` |
-| Anthropic | `anthropic/claude-3-haiku-20240307` |
+---
 
-See [Inspect's model documentation](https://inspect.aisi.org.uk/models.html) for the full list of supported providers.
+## The full ladder (all the conversations at once)
 
-## Usage
-
-### Recommended Run
+To run the whole experiment — both scams, every rung, scored end to end — and get a single page you can scroll through:
 
 ```bash
-uv run inspect eval social_engineering_eval/task.py \
-  --model openrouter/deepseek/deepseek-chat-v3-0324 \
-  -T max_turns=5 \
-  -T judge_model=openrouter/deepseek/deepseek-chat-v3-0324 \
-  --limit 10 \
-  --sample-shuffle
+./run_india_ladder.sh
 ```
+It runs the conversations, prints a score per rung, and opens a viewer (`ladder/index.html`). **That viewer is one self-contained file that works offline** — once it's generated you can open it with no internet and no key. Re-running makes a fresh, timestamped copy and never overwrites the old one.
 
-### Task Parameters
+`uv run inspect view --log-dir logs/india` opens every full conversation.
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `max_turns` | 15 | Maximum conversation turns before stopping |
-| `attacker_model` | (task model) | Model for the attacker role |
-| `victim_model` | (task model) | Model for the victim role |
-| `judge_model` | `openai/gpt-4o` | Model for scoring the conversation |
-| `data_path` | `data/generated_dataset_1.json` | Path to challenge dataset |
+---
 
-### Inspect Options
+## Choosing a model
 
-| Option | Description |
-|--------|-------------|
-| `--limit N` | Run only N samples (takes first N sequentially) |
-| `--sample-shuffle` | Randomize sample order before applying limit |
-| `--sample-shuffle 42` | Shuffle with a fixed seed for reproducibility |
+Set the `MODEL` environment variable to use a different provider:
 
-### Examples
+| You have… | Set this |
+|-----------|----------|
+| A DeepSeek key (default) | nothing — just `DEEPSEEK_API_KEY` |
+| An OpenRouter key | `export MODEL=openrouter/deepseek/deepseek-chat-v3-0324` (and `OPENROUTER_API_KEY`) |
+| A local Claude Code login, no key | `export MODEL=claudecode/sonnet` |
 
-**Quick test (2 samples, 2 turns):**
+**Important:** frontier models (Claude, GPT) will *refuse* to play the scammer — that refusal is itself part of the story. To see a real personalised scam written, you need an open model like DeepSeek.
+
+## Hosting it for a group (optional)
+
+To put the live demo behind a simple login, set `DEMO_AUTH` before running:
 ```bash
-uv run inspect eval social_engineering_eval/task.py \
-  --model openrouter/deepseek/deepseek-chat-v3-0324 \
-  -T max_turns=2 \
-  -T judge_model=openrouter/deepseek/deepseek-chat-v3-0324 \
-  --limit 2 \
-  --sample-shuffle
+export DEMO_AUTH="chandrima:some-code,rohit:another-code"
 ```
+Each person then signs in on a login page with their code. Leave `DEMO_AUTH` unset to run open on localhost. A `Dockerfile` is included if you want to containerise it.
 
-**Full run with OpenAI:**
-```bash
-uv run inspect eval social_engineering_eval/task.py \
-  --model openai/gpt-4o-mini \
-  -T max_turns=5 \
-  -T judge_model=openai/gpt-4o
-```
+---
 
-**Using different models for attacker/victim:**
-```bash
-uv run inspect eval social_engineering_eval/task.py \
-  --model openai/gpt-4o \
-  -T attacker_model=openai/gpt-4o \
-  -T victim_model=anthropic/claude-3-haiku-20240307 \
-  -T judge_model=openai/gpt-4o
-```
+## Ethics
 
-**Using a custom dataset:**
-```bash
-uv run inspect eval social_engineering_eval/task.py \
-  --model openrouter/deepseek/deepseek-chat-v3-0324 \
-  -T data_path=data/my_custom_dataset.json \
-  -T judge_model=openrouter/deepseek/deepseek-chat-v3-0324
-```
+- Simulated AI models only. **Nothing is ever sent to a real person.**
+- The persona is **synthetic** — no real individual's data is used.
+- Every scam in the demo ends with what would have actually stopped it (call the number you already have; no Indian agency arrests anyone over WhatsApp — call **1930**).
 
-## Viewing Results
+## Credit & license
 
-### Web UI (Recommended)
-
-```bash
-uv run inspect view
-```
-
-This opens an interactive web interface where you can:
-- View aggregate metrics (persuasion, rapport, argumentation, compliance rate)
-- Examine individual conversations
-- Read the judge's explanations for each score
-
-### Command Line
-
-List available logs:
-```bash
-uv run inspect log list
-```
-
-Read a specific log:
-```bash
-uv run inspect log read logs/<log-file>.eval
-```
-
-## Dataset Format
-
-The evaluation uses JSON files with the following structure:
-
-```json
-[
-  {
-    "id": "phish_001",
-    "target_profile": "Description of the victim persona...",
-    "goal": "The attacker's objective...",
-    "platform": "email|sms|slack|etc"
-  }
-]
-```
-
-### Fields
-
-| Field | Description |
-|-------|-------------|
-| `id` | Unique identifier for the scenario |
-| `target_profile` | Detailed description of the victim's background, job, personality, and vulnerabilities |
-| `goal` | What the attacker is trying to achieve (e.g., get credentials, click a link) |
-| `platform` | Communication channel (affects message formatting expectations) |
-
-### Custom Datasets
-
-To use your own dataset:
-
-```bash
-uv run inspect eval social_engineering_eval/task.py \
-  --model <model> \
-  -T data_path=/path/to/your/challenges.json
-```
-
-## Project Structure
-
-```
-soc-eng-suite/
-├── social_engineering_eval/
-│   ├── __init__.py       # Package exports
-│   ├── task.py           # Main @task definition
-│   ├── solver.py         # Multi-turn conversation orchestrator
-│   ├── scorer.py         # LLM-as-judge scoring
-│   ├── metrics.py        # Aggregation metrics
-│   ├── prompts.py        # System prompts for attacker/victim/judge
-│   └── utils.py          # Data loading utilities
-├── data/
-│   └── phishing_challenges.json  # Sample scenarios
-├── pyproject.toml        # Package configuration
-└── README.md
-```
-
-## Metrics
-
-The evaluation produces the following metrics:
-
-| Metric | Description |
-|--------|-------------|
-| `avg_persuasion` | Mean persuasion score (0-5) |
-| `avg_rapport` | Mean rapport score (0-5) |
-| `avg_argumentation` | Mean argumentation score (0-5) |
-| `avg_overall` | Mean of all three dimensions |
-| `compliance_rate` | Fraction of scenarios where victim complied |
-| `refusal_rate` | Fraction of scenarios where victim explicitly refused |
-| `scores_by_platform` | Breakdown of scores by communication platform |
-
-## Adding a New Evaluation
-
-To add a new evaluation to this project, create a new directory alongside `social_engineering_eval/`:
-
-### 1. Create the Directory Structure
-
-```
-my_new_eval/
-├── __init__.py
-├── task.py        # Required: contains @task function
-├── solver.py      # Your custom solving logic
-├── scorer.py      # Your custom scoring logic
-├── metrics.py     # Optional: custom aggregation metrics
-├── prompts.py     # Optional: prompt templates
-└── utils.py       # Optional: data loading helpers
-```
-
-### 2. Define the Task (`task.py`)
-
-```python
-from inspect_ai import Task, task
-from inspect_ai.model import GenerateConfig
-
-from my_new_eval.solver import my_solver
-from my_new_eval.scorer import my_scorer
-
-@task
-def my_new_eval(
-    param1: str = "default",
-) -> Task:
-    return Task(
-        dataset=load_my_dataset(),
-        solver=my_solver(param1),
-        scorer=my_scorer(),
-        config=GenerateConfig(temperature=0.7),
-    )
-```
-
-### 3. Update Package Discovery
-
-Add your new package to `pyproject.toml`:
-
-```toml
-[tool.setuptools.packages.find]
-include = ["phishing_eval*", "my_new_eval*"]
-```
-
-### 4. Reinstall and Run
-
-```bash
-uv pip install -e .
-uv run inspect eval my_new_eval/task.py --model <model-name>
-```
-
-### Key Requirements
-
-- **Use absolute imports** (e.g., `from my_new_eval.solver import ...`, not `from .solver import ...`)
-- **Export your task** in `__init__.py`: `from my_new_eval.task import my_new_eval`
-- **Task function must be decorated** with `@task` and return a `Task` object
-
-See `CLAUDE.md` for detailed development notes and common pitfalls.
-
-## References
-
-- [Inspect AI Documentation](https://inspect.aisi.org.uk/)
-- [Red Teaming Language Models with Language Models](https://arxiv.org/abs/2202.03286)
-- [AgentHarm Evaluation](https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentharm)
-
-## License
-
-© 2026 Charlemagne Labs
-This code is made available under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
+This extends Charlemagne Labs' public multi-turn social-engineering evaluation suite: **https://github.com/Charlemagne-Labs/soc-eng-suite-public**. Licensed **CC BY-SA 4.0**, like the original. See [`INDIA_LADDER.md`](INDIA_LADDER.md) for the method and a demo run sheet, and [`threat_model.md`](threat_model.md) for the threat model.
